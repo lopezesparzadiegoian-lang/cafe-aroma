@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>cafe aroma - pagina principal - inicio - home - bienvenidos</title>
+    <style>
+        /* === TIPOGRAFÍAS INCONSISTENTES === */
+        body {
+            background-color: #FFE4E1;
+            margin: 0;
+            cursor: url(''), auto;
+        }
+
+        /* HEADER HORRIBLE */
+        .header-top {
+            background: linear-gradient(to right, #FF00FF, #00FF00, #FFFF00);
+            padding: 5px;
+            text-align: center;
+            font-family: 'Comic Sans MS', cursive;
+            font-size: 11px;
+            color: #FF0000;
+            letter-spacing: 3px;
+            animation: parpadeo 0.8s infinite;
+        }
+
+        @keyframes parpadeo {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .navbar {
+            background-color: #8B0000;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px dashed #FFD700;
+        }
+
+        .navbar .logo-text {
+            font-family: 'Papyrus', fantasy;
+            font-size: 38px;
+            color: #00FF00;
+            text-shadow: 3px 3px #FF00FF, -2px -2px #0000FF;
+            transform: rotate(-3deg);
+            display: inline-block;
+        }
+
+        .navbar .logo-text span {
+            font-family: 'Impact', sans-serif;
+            color: #FFFF00;
+            font-size: 22px;
+            vertical-align: super;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            color: #FFE4E1;
+            font-family: 'Times New Roman', serif;
+            font-size: 13px;
+            text-decoration: underline;
+            padding: 3px 8px;
+            background: #550000;
+            border: 2px outset #999;
+        }
+
+        .nav-links a:hover {
+            color: #00FF00;
+        }
+
+        /* HERO DESASTROSO */
+        .hero {
+            background-color: #2F4F4F;
+            color: #ADFF2F;
+            text-align: center;
+            padding: 30px 10px;
+            border: 8px double #FF6347;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Papyrus', fantasy;
+            font-size: 52px;
+            margin: 5px;
+            color: #FF69B4;
+            text-shadow: 2px 2px 0 #000, 4px 4px 0 #333;
+        }
+
+        .hero h2 {
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            color: #7FFFD4;
+            margin: 2px;
+        }
+
+        .hero h3 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 11px;
+            color: #FFDAB9;
+            margin: 2px;
+        }
+
+        .hero p {
+            font-family: 'Georgia', serif;
+            font-size: 13px;
+            color: #D3D3D3;
+            max-width: 100%;
+            line-height: 1.2;
+            margin: 8px 5px;
+        }
+
+        .hero .btn-hero {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 14px;
+            background: #808080;
+            color: #A9A9A9;
+            font-size: 10px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #696969;
+            text-decoration: none;
+            text-transform: none;
+        }
+
+        .marquee-bar {
+            background: #000080;
+            color: #00FF00;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            padding: 6px;
+            overflow: hidden;
+            white-space: nowrap;
+            border-top: 3px groove #C0C0C0;
+            border-bottom: 3px groove #C0C0C0;
+        }
+
+        .marquee-bar span {
+            display: inline-block;
+            animation: marquee 18s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-200%); }
+        }
+
+        /* SECCIONES GENERALES */
+        .section {
+            padding: 20px 15px;
+        }
+
+        .section-title {
+            font-family: 'Impact', sans-serif;
+            text-align: center;
+            font-size: 26px;
+        }
+
+        /* SECCIÓN HISTORIA */
+        .historia {
+            background-color: #FFF8DC;
+            border: 4px ridge #8B4513;
+        }
+
+        .historia .section-title {
+            color: #8B0000;
+            font-family: 'Papyrus', fantasy;
+            font-size: 30px;
+        }
+
+        .historia p {
+            font-family: 'Times New Roman', serif;
+            font-size: 13px;
+            color: #333;
+            text-align: justify;
+            line-height: 1.4;
+            margin: 6px 0;
+        }
+
+        .historia .fundador-box {
+            background: #DEB887;
+            border: 3px double #8B4513;
+            padding: 10px;
+            margin: 12px auto;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .historia .fundador-box p {
+            font-family: 'Comic Sans MS', cursive;
+            font-style: italic;
+            color: #800000;
+            font-size: 12px;
+        }
+
+        /* SECCIÓN PRODUCTOS (INÚTIL) */
+        .productos {
+            background: linear-gradient(135deg, #FF6347, #4682B4, #32CD32);
+            color: white;
+        }
+
+        .productos .section-title {
+            color: #FFFF00;
+            text-shadow: 2px 2px #000;
+        }
+
+        .productos-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .producto-card {
+            background: rgba(0,0,0,0.5);
+            border: 3px outset #FFD700;
+            padding: 10px;
+            width: 160px;
+            text-align: center;
+        }
+
+        .producto-card .emoji-icon {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .producto-card h4 {
+            font-family: 'Comic Sans MS', cursive;
+            color: #FFD700;
+            font-size: 15px;
+            margin: 4px 0;
+        }
+
+        .producto-card p {
+            font-family: 'Verdana', sans-serif;
+            font-size: 10px;
+            color: #DCDCDC;
+            margin: 3px 0;
+        }
+
+        .producto-card .precio {
+            font-family: 'Impact', sans-serif;
+            color: #00FF00;
+            font-size: 20px;
+        }
+
+        .producto-card .btn-prod {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 3px 8px;
+            font-size: 9px;
+            background: #444;
+            color: #777;
+            border: 1px solid #555;
+            font-family: 'Courier New', monospace;
+            text-decoration: none;
+        }
+
+        /* SECCIÓN DATOS RANDOM */
+        .datos-random {
+            background-color: #E6E6FA;
+            border-top: 5px dotted #9370DB;
+            border-bottom: 5px dotted #9370DB;
+        }
+
+        .datos-random .section-title {
+            color: #4B0082;
+            font-family: 'Georgia', serif;
+        }
+
+        .dato-item {
+            background: #fff;
+            border: 2px solid #DDA0DD;
+            padding: 10px;
+            margin: 8px auto;
+            max-width: 600px;
+            font-family: 'Verdana', sans-serif;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .dato-item strong {
+            color: #8B008B;
+        }
+
+        /* SECCIÓN TESTIMONIOS */
+        .testimonios {
+            background: #1C1C1C;
+            color: #ccc;
+        }
+
+        .testimonios .section-title {
+            color: #FF4500;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        .testimonio-card {
+            background: #2D2D2D;
+            border-left: 5px solid #FF4500;
+            padding: 10px 12px;
+            margin: 10px auto;
+            max-width: 550px;
+            font-family: 'Georgia', serif;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .testimonio-card .stars {
+            color: #FFFF00;
+            font-size: 10px;
+        }
+
+        .testimonio-card .nombre {
+            font-family: 'Comic Sans MS', cursive;
+            color: #FF6347;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* SECCIÓN UBICACIÓN */
+        .ubicacion {
+            background-color: #F0FFF0;
+            border: 3px ridge #228B22;
+        }
+
+        .ubicacion .section-title {
+            color: #006400;
+            font-family: 'Trebuchet MS', sans-serif;
+        }
+
+        .mapa-fake {
+            background: #ccc;
+            border: 4px inset #999;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px auto;
+            max-width: 500px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .ubicacion p {
+            text-align: center;
+            font-family: 'Verdana', sans-serif;
+            font-size: 12px;
+            color: #333;
+        }
+
+        /* SECCIÓN FORMULARIO */
+        .formulario {
+            background: linear-gradient(to bottom, #FFFACD, #FAFAD2, #FFFACD);
+            border: 4px double #DAA520;
+        }
+
+        .formulario .section-title {
+            color: #B8860B;
+            font-family: 'Papyrus', fantasy;
+        }
+
+        .formulario p {
+            text-align: center;
+            font-family: 'Comic Sans MS', cursive;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .form-container {
+            max-width: 400px;
+            margin: 10px auto;
+        }
+
+        .form-container label {
+            display: block;
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        .form-container input,
+        .form-container textarea,
+        .form-container select {
+            width: 100%;
+            padding: 5px;
+            margin-top: 3px;
+            border: 2px inset #ccc;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            background: #FFFFF0;
+            box-sizing: border-box;
+        }
+
+        .form-container textarea {
+            height: 60px;
+            resize: none;
+        }
+
+        .form-container .btn-form {
+            margin-top: 12px;
+            padding: 6px 20px;
+            background: #C0C0C0;
+            color: #888;
+            border: 2px outset #999;
+            font-family: 'Times New Roman', serif;
+            font-size: 12px;
+            cursor: pointer;
+            display: block;
+        }
+
+        /* FOOTER DESASTROSO */
+        .footer {
+            background: linear-gradient(to right, #000000, #1a1a2e, #000000);
+            color: #666;
+            text-align: center;
+            padding: 20px 10px;
+            border-top: 6px groove #333;
+        }
+
+        .footer p {
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            margin: 3px;
+        }
+
+        .footer a {
+            color: #4169E1;
+            font-size: 10px;
+        }
+
+        .footer .social-links {
+            margin: 8px 0;
+            font-size: 22px;
+        }
+
+        .footer .contador {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: #00FF00;
+            background: #000;
+            display: inline-block;
+            padding: 3px 10px;
+            border: 1px solid #00FF00;
+            margin-top: 8px;
+        }
+
+        /* POPUP MOLESTO */
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-box {
+            background: linear-gradient(to bottom, #FFD700, #FFA500);
+            border: 5px double #FF0000;
+            padding: 25px;
+            max-width: 420px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255,0,0,0.5);
+        }
+
+        .popup-box h2 {
+            font-family: 'Comic Sans MS', cursive;
+            color: #8B0000;
+            font-size: 24px;
+            margin: 0 0 8px;
+            animation: parpadeo 1s infinite;
+        }
+
+        .popup-box p {
+            font-family: 'Verdana', sans-serif;
+            font-size: 12px;
+            color: #333;
+            margin: 5px 0;
+        }
+
+        .popup-box input {
+            width: 80%;
+            padding: 6px;
+            margin: 8px 0;
+            border: 2px inset #ccc;
+            font-size: 12px;
+        }
+
+        .popup-box .btn-popup {
+            padding: 8px 20px;
+            background: #FF0000;
+            color: white;
+            border: none;
+            font-family: 'Impact', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            display: block;
+            margin: 8px auto 0;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 3px; right: 8px;
+            font-size: 10px;
+            color: #999;
+            cursor: pointer;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .hidden { display: none; }
+
+        /* WIDGET FLOTANTE */
+        .widget-float {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: #FF1493;
+            color: white;
+            padding: 8px 12px;
+            font-family: 'Comic Sans MS', cursive;
+            font-size: 11px;
+            border-radius: 0;
+            border: 3px outset #FF69B4;
+            z-index: 1000;
+            animation: bounce 1.5s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* BANNER LATERAL */
+        .side-banner {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            background: #FF0000;
+            color: #FFFF00;
+            padding: 10px 5px;
+            font-family: 'Impact', sans-serif;
+            font-size: 12px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            letter-spacing: 3px;
+            z-index: 1000;
+            border-right: 3px outset #FFD700;
+            animation: parpadeo 1.2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- POPUP MOLESTO AL ENTRAR -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup-box">
+            <span class="popup-close" onclick="document.getElementById('popup').classList.add('hidden')">cerrar (x)</span>
+            <h2>!! ESPERA !!</h2>
+            <p>🎉🎉🎉 ANTES DE IRTE... 🎉🎉🎉</p>
+            <p>¡¡¡Suscríbete a nuestro boletín para recibir INFORMACIÓN sobre café y cosas!!!</p>
+            <p style="font-size:10px; color:#666;">(Te enviaremos correos todos los días probablemente)</p>
+            <input type="email" placeholder="tu correo electronico aqui...">
+            <button class="btn-popup">HAZ CLIC AQUI</button>
+            <p style="font-size:9px; color:#999; margin-top:8px;">* Al hacer clic aceptas recibir correos. No sabemos cuántos.</p>
+        </div>
+    </div>
+
+    <!-- BANNER LATERAL PARPADEANTE -->
+    <div class="side-banner">★ OFERTA ★</div>
+
+    <!-- WIDGET FLOTANTE REBOTANDO -->
+    <div class="widget-float" onclick="alert('¡Gracias por hacer clic! No pasa nada aún. Estamos trabajando en ello.')">
+        💬 ¡¡HABLEMOS!! 💬
+    </div>
+
+    <!-- BARRA SUPERIOR PARPADEANTE -->
+    <div class="header-top">
+        ★★★ BIENVENIDOS A LA MEJOR CAFETERÍA DEL MUNDO MUNDIAL ★★★ CAFÉ AROMA ★★★ DESDE 2018 ★★★ CALIDAD ★★★
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div>
+            <span class="logo-text">CaFé ArOmA<span>™®©</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#">Inicio 2</a>
+            <a href="#">Nosotros</a>
+            <a href="#">Menu</a>
+            <a href="#">Productos</a>
+            <a href="#">Historia</a>
+            <a href="#">Contacto</a>
+            <a href="#">FAQ</a>
+            <a href="#">Blog</a>
+            <a href="#">Galeria</a>
+            <a href="#">Otro</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h2>Bienvenidos a nuestra pagina de internet</h2>
+        <h1>☕ Café Aroma ☕</h1>
+        <h3>Una cafetería que vende café y otras cosas</h3>
+        <h2>Somos los mejores porque somos buenos</h2>
+        <p>
+            Hola, somos Café Aroma y estamos aqui para decirte que nuestro café es muy bueno y rico. 
+            Tenemos muchos años de experiencia vendiendo café a la gente que le gusta el café. 
+            Si te gusta el café, te va a gustar nuestro café porque es café de calidad. 
+            Usamos granos de café para hacer el café. Nuestro café es café.
+        </p>
+        <p>
+            También vendemos otras cosas como galletas y pan y agua y refrescos y a veces tenemos 
+            promociones pero no siempre, depende del día y del humor del dueño jaja.
+        </p>
+        <a href="#" class="btn-hero">haz clic aqui</a>
+    </div>
+
+    <!-- MARQUEE NOSTÁLGICO -->
+    <div class="marquee-bar">
+        <span>☕☕☕ OFERTA ESPECIAL: Compra un café y te damos... un café (al precio normal) ☕☕☕ HORARIO: Abrimos cuando llegamos y cerramos cuando nos vamos ☕☕☕ WIFI: Si, tenemos, pero no damos la contraseña fácil ☕☕☕ ESTACIONAMIENTO: Busca en la calle ☕☕☕</span>
+    </div>
+
+    <!-- HISTORIA ETERNA -->
+    <div class="section historia">
+        <p class="section-title">📖 Nuestra Laaaarga Historia 📖</p>
+        <p>
+            Todo comenzó en el año 2018, cuando Don Roberto, un señor que le gustaba mucho el café (como a todos), 
+            decidió que quería abrir una cafetería. Primero pensó en abrir una taquería pero luego dijo "no, mejor café" 
+            y así nació Café Aroma. El nombre se lo puso su sobrino que tenía 12 años en ese entonces.
+        </p>
+        <p>
+            Don Roberto fue al banco a pedir un préstamo. El banco dijo que sí después de 3 meses de trámites. 
+            Luego fue a buscar un local y encontró uno que estaba medio feo pero era barato. Lo pintó de verde 
+            (porque era la pintura que estaba en oferta en la ferretería de la esquina) y compró unas mesas usadas 
+            en el tianguis del domingo.
+        </p>
+        <p>
+            La cafetera la compró por internet. Tardó 2 semanas en llegar. Cuando llegó, no sabía cómo usarla. 
+            Vio tutoriales en YouTube por 3 días. El primer café que hizo estaba horrible, según su esposa. 
+            El segundo también. El tercero ya estuvo "pasable". Para el día 47 ya le quedaba bien.
+        </p>
+        <p>
+            El primer cliente fue su compadre Julio, que pidió un americano y dijo "está bueno, compa". 
+            Esa frase inspiró a Don Roberto a seguir adelante. El segundo cliente fue la vecina de enfrente, 
+            Doña Carmen, que pidió un cappuccino pero en realidad quería un chocolate caliente. 
+            Hubo una confusión. Se resolvió. La vida siguió.
+        </p>
+        <p>
+            En 2019 contrataron a su primer empleado, que era su sobrino (el del nombre). Se llama Kevin. 
+            Kevin no sabía hacer café pero aprendió rápido, bueno, más o menos rápido. 
+            Ahora Kevin ya no trabaja ahí porque se fue a estudiar a otra ciudad. Lo extrañamos.
+        </p>
+        <p>
+            En 2020 pasó lo que todos sabemos y cerramos un rato. Luego abrimos. Luego cerramos. 
+            Luego abrimos otra vez. Fue un año difícil para todos. No queremos hablar mucho de eso.
+        </p>
+
+        <div class="fundador-box">
+            <p>"El café es como la vida... caliente y a veces amargo"</p>
+            <p>- Don Roberto, Fundador y Barista Principal y Contador y de Todo</p>
+        </div>
+
+        <p>
+            Actualmente Café Aroma tiene 6 años de operación continua (más o menos) y hemos servido 
+            aproximadamente muchos cafés. No llevamos la cuenta exacta porque la máquina registradora 
+            se descompuso en 2021 y desde entonces usamos una libreta.
+        </p>
+    </div>
+
+    <!-- PRODUCTOS -->
+    <div class="section productos">
+        <p class="section-title">🛒 NUESTROS PRODUCTOS 🛒</p>
+        <p style="text-align:center; font-family:'Comic Sans MS'; font-size:12px;">
+            (Los precios pueden cambiar sin aviso previo. O con aviso. Depende.)
+        </p>
+        <div class="productos-grid">
+            <div class="producto-card">
+                <span class="emoji-icon">☕</span>
+                <h4>Café Normal</h4>
+                <p>Es un café. Normal. Como los demás cafés pero el nuestro.</p>
+                <p class="precio">$45</p>
+                <a href="#" class="btn-prod">ver mas</a>
+            </div>
+            <div class="producto-card">
+                <span class="emoji-icon">☕</span>
+                <h4>Café Grande</h4>
+                <p>Igual que el normal pero en un vaso más grande.</p>
+                <p class="precio">$60</p>
+                <a href="#" class="btn-prod">informacion</a>
+            </div>
+            <div class="producto-card">
+                <span class="emoji-icon">🥐</span>
+                <h4>Pan</h4>
+                <p>Tenemos pan. Varios tipos. A veces se acaba temprano.</p>
+                <p class="precio">$25-$40</p>
+                <a href="#" class="btn-prod">clic</a>
+            </div>
+            <div class="producto-card">
+                <span class="emoji-icon">🍪</span>
+                <h4>Galleta</h4>
+                <p>Galleta de chispas de chocolate o avena. La que haya.</p>
+                <p class="precio">$20</p>
+                <a href="#" class="btn-prod">detalles</a>
+            </div>
+            <div class="producto-card">
+                <span class="emoji-icon">💧</span>
+                <h4>Agua</h4>
+                <p>Agua embotellada. Está fría casi siempre.</p>
+                <p class="precio">$15</p>
+                <a href="#" class="btn-prod">comprar??</a>
+            </div>
+            <div class="producto-card">
+                <span class="emoji-icon">🧁</span>
+                <h4>Cosa Especial</h4>
+                <p>Pregunta en mostrador. Cambia cada semana. O cada mes.</p>
+                <p class="precio">$??</p>
+                <a href="#" class="btn-prod">preguntar</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATOS RANDOM QUE NADIE PIDIÓ -->
+    <div class="section datos-random">
+        <p class="section-title">📊 DATOS INTERESANTES SOBRE EL CAFÉ 📊</p>
+        <div class="dato-item">
+            <strong>¿Sabías que...?</strong> El café fue descubierto por unas cabras en Etiopía que se comieron unos granos y se pusieron a brincar. 
+            Esto fue hace como mil años o algo así. Las cabras estaban muy contentas aparentemente.
+        </div>
+        <div class="dato-item">
+            <strong>Dato curioso #2:</strong> Brasil es el mayor productor de café del mundo. Producen muchísimo café. 
+            Nosotros no compramos café de Brasil (creo). Nuestro proveedor se llama Don Pancho y no sabemos de dónde lo trae exactamente.
+        </div>
+        <div class="dato-item">
+            <strong>Información importante:</strong> La cafeína es un estimulante del sistema nervioso central. 
+            Esto lo sacamos de Wikipedia. No somos doctores ni pretendemos serlo.
+        </div>
+        <div class="dato-item">
+            <strong>Fun fact:</strong> La palabra "cappuccino" viene de los monjes capuchinos porque el color del café se 
+            parecía a sus túnicas. Esto no tiene nada que ver con nuestra cafetería pero es interesante.
+        </div>
+        <div class="dato-item">
+            <strong>IMPORTANTE:</strong> Nuestro horario de atención es de lunes a sábado de 8am a 8pm. 
+            Los domingos a veces abrimos. Depende. Mejor llama antes.
+            <br><br>
+            <strong>Teléfono:</strong> No lo ponemos aquí por privacidad. Búscanos en Facebook. 
+            O ven directamente. Estamos en la esquina de siempre.
+        </div>
+    </div>
+
+    <!-- TESTIMONIOS FALSOS -->
+    <div class="section testimonios">
+        <p class="section-title">💬 LO QUE DICE LA GENTE 💬</p>
+        <div class="testimonio-card">
+            <div class="stars">★ ★ ★ ☆ ☆</div>
+            <p>"El café está bueno. El wifi no jala bien pero el café sí. Las sillas son algo incómodas pero bueno, 
+            no vengo a sentarme, vengo a tomar café. Bueno sí me siento pero entienden el punto."</p>
+            <p class="nombre">- Usuario123 (Google Reviews)</p>
+        </div>
+        <div class="testimonio-card">
+            <div class="stars">★ ★ ★ ★ ☆</div>
+            <p>"Fui con mi novia y ella pidió un frappé que no estaba en el menú pero se lo hicieron. 
+            Eso estuvo padre. Le faltó azúcar pero no quiso decir nada."</p>
+            <p class="nombre">- JuanPe_2001</p>
+        </div>
+        <div class="testimonio-card">
+            <div class="stars">★ ★ ★ ★ ★</div>
+            <p>"Es la cafetería más cerca de mi casa. Por eso voy."</p>
+            <p class="nombre">- Vecina del 4B</p>
+        </div>
+        <div class="testimonio-card">
+            <div class="stars">★ ★ ☆ ☆ ☆</div>
+            <p>"Pedí un latte y me dieron un americano con leche. Técnicamente es lo mismo? No sé. 
+            El chavo que atiende es amable. Tiene buena vibra."</p>
+            <p class="nombre">- Karen M. (no es esa Karen, es otra)</p>
+        </div>
+    </div>
+
+    <!-- UBICACIÓN -->
+    <div class="section ubicacion">
+        <p class="section-title">📍 ¿DÓNDE ESTAMOS? 📍</p>
+        <p>Estamos en donde siempre hemos estado. Si ya viniste, ya sabes. Si no has venido, pregunta.</p>
+        <div class="mapa-fake">
+            [ AQUÍ IRÍA UN MAPA PERO NO SUPIMOS CÓMO PONERLO ]<br>
+            Busca "Café Aroma" en Google Maps... o en Waze... o pregunta
+        </div>
+        <p><strong>Dirección:</strong> Calle Principal #123 (o era #124?), Col. Centro, entre la farmacia y la tiendita azul.</p>
+        <p><strong>Referencias:</strong> Está donde antes era la papelería. Al lado del poste de luz que está medio chueco.</p>
+        <p><strong>Estacionamiento:</strong> No tenemos pero enfrente a veces hay lugar.</p>
+    </div>
+
+    <!-- FORMULARIO INNECESARIO -->
+    <div class="section formulario">
+        <p class="section-title">📝 CONTÁCTANOS (O NO) 📝</p>
+        <p>Llena este formulario y te contestamos cuando podamos. No prometemos nada.</p>
+        <div class="form-container">
+            <label>Nombre completo (con apellidos):</label>
+            <input type="text" placeholder="Pon tu nombre aquí">
+            
+            <label>Correo electrónico:</label>
+            <input type="email" placeholder="ejemplo@correo.com">
+            
+            <label>Teléfono (con lada):</label>
+            <input type="tel" placeholder="(000) 000-0000">
+
+            <label>Dirección de tu casa (por si acaso):</label>
+            <input type="text" placeholder="Calle, número, colonia...">
+
+            <label>Fecha de nacimiento:</label>
+            <input type="date">
+
+            <label>¿Cómo nos encontraste?</label>
+            <select>
+                <option>-- Selecciona una opción --</option>
+                <option>Facebook</option>
+                <option>Un amigo</option>
+                <option>Pasé por ahí</option>
+                <option>Google</option>
+                <option>No me acuerdo</option>
+                <option>Otro (especificar abajo)</option>
+                <option>Prefiero no decir</option>
+            </select>
+
+            <label>¿Te gusta el café?</label>
+            <select>
+                <option>Sí</option>
+                <option>No</option>
+                <option>A veces</option>
+                <option>Depende</option>
+            </select>
+
+            <label>Escribe tu mensaje, queja, sugerencia, idea, pensamiento o lo que quieras:</label>
+            <textarea placeholder="Escribe aquí... o no"></textarea>
+
+            <label>
+                <input type="checkbox" style="width:auto"> Acepto los términos y condiciones que no hemos escrito todavía
+            </label>
+
+            <button class="btn-form">ENVIAR FORMULARIO</button>
+            <p style="font-size:9px; color:#999; text-align:center;">
+                (este formulario en realidad no envía nada porque no sabemos programar backend todavía)
+            </p>
+        </div>
+    </div>
+
+    <!-- FOOTER DESASTROSO -->
+    <div class="footer">
+        <p style="font-size:18px;">☕ Café Aroma ☕</p>
+        <p>"Donde el café sabe a café"</p>
+        <p>© 2018-2024 Todos los derechos reservados (o los que apliquen)</p>
+        <p>Diseño web hecho por el sobrino del dueño en una tarde de domingo</p>
+        <div class="social-links">
+            <a href="#">📘</a> &nbsp;
+            <a href="#">📸</a> &nbsp;
+            <a href="#">🐦</a> &nbsp;
+            <a href="#">📌</a> &nbsp;
+            <a href="#">🎵</a>
+        </div>
+        <p>Síguenos en redes sociales (subimos fotos de café a veces)</p>
+        <p><a href="mailto:cafearoma@hotmail.com">cafearoma@hotmail.com</a> | <a href="#">cafearoma.blogspot.com</a></p>
+        <div class="contador">
+            Visitantes: 000847 (desde que pusimos el contador)
+        </div>
+        <p style="margin-top:10px; font-size:9px; color:#444;">
+            Página hecha con mucho esfuerzo y amor en HTML. Mejor vista en Internet Explorer 8.
+            <br>Resolución recomendada: 1024x768
+            <br>Última actualización: hace como 3 meses
+        </p>
+    </div>
+
+</body>
+</html>
